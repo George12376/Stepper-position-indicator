@@ -1,14 +1,14 @@
-"""Modul pro řízení krokového motoru přes driver A4988."""
+"""Modul pro rizeni krokoveho motoru pres driver A4988."""
 
 import time
 from machine import Pin
 
 
 class StepperMotor:
-    """Řídí polohu, směr, homing, mikrokrokování a akceleraci krokového motoru."""
+    """Ridi polohu, smer, homing, mikrokrokovani a akceleraci krokoveho motoru."""
 
     def __init__(self, dir_pin, step_pin, en_pin, sleep_pin, reset_pin, ms1, ms2, ms3, max_steps=760):
-        """Inicializuje piny driveru A4988 a nastaví 1/4 mikrokrokování (800 SPR)."""
+        """Inicializuje piny driveru A4988 a nastavi 1/4 mikrokrokovani (800 SPR)."""
         self.dir = Pin(dir_pin, Pin.OUT)
         self.step = Pin(step_pin, Pin.OUT)
         self.en = Pin(en_pin, Pin.OUT)
@@ -32,28 +32,28 @@ class StepperMotor:
         self.set_enabled(True)
 
     def set_enabled(self, state: bool):
-        """Zapne nebo vypne silovou část driveru (ENABLE je aktivní v LOW)."""
+        """Zapne nebo vypne silovou cast driveru (ENABLE je aktivni v LOW)."""
         self.enabled = state
         self.en.value(0 if state else 1)
 
     def toggle_enabled(self) -> bool:
-        """Přepne stav zapnutí driveru a vrátí nový stav."""
+        """Prepne stav zapnuti driveru a vrati novy stav."""
         self.set_enabled(not self.enabled)
         return self.enabled
 
     def start_homing(self):
-        """Spustí vyhledávání nulové polohy směrem ke koncovému spínači."""
+        """Spusti vyhledavani nulove polohy smerem ke koncovemu spinaci."""
         self.set_enabled(True)
         self.homing = True
 
     def finish_homing(self):
-        """Ukončí homing při stisku spínače a nastaví referenční nulu."""
+        """Ukonci homing pri stisku spinace a nastavi referencni nulu."""
         self.homing = False
         self.current_pos = 0
         self.target_pos = 0
 
     def add_target(self, delta: int):
-        """Posune cílovou polohu v bezpečném rozsahu 0 až max_steps."""
+        """Posune cilovou polohu v bezpecnem rozsahu 0 az max_steps."""
         if not self.homing:
             self.target_pos = max(0, min(self.max_steps, self.target_pos + delta))
 
@@ -65,22 +65,22 @@ class StepperMotor:
 
     def step_towards_target(self, target_delay_ms: int) -> int:
         """
-        Provede jeden krok motoru (v režimu homing nebo k cílové poloze).
+        Provede jeden krok motoru (v rezimu homing nebo k cilove poloze).
 
-        :param target_delay_ms: Cílová prodleva mezi kroky v ms.
-        :return: Doporučená doba čekání do dalšího kroku v ms.
+        :param target_delay_ms: Cilova prodleva mezi kroky v ms.
+        :return: Doporucena doba cekani do dalsiho kroku v ms.
         """
         if not self.enabled:
             self._current_delay = 8.0
             return 10
 
-        # Režim hledání nuly (pomalu se otáčí směrem ke spínači)
+        # Rezim hledani nuly (pomalu se otaci smerem ke spinaci)
         if self.homing:
-            self.dir.value(0)  # Pokud se na reálném motoru točí od spínače, změň na 1
+            self.dir.value(0)  # Pokud se na realnem motoru toci od spinace, zmen na 1
             self._pulse_step()
             return 8
 
-        # Běžný pohyb na cílovou pozici
+        # Bezny pohyb na cilovou pozici
         if self.current_pos == self.target_pos:
             self._current_delay = 8.0
             return 5
