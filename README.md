@@ -67,6 +67,22 @@ Projekt je naprogramován v jazyce **MicroPython** pro mikrokontrolér **Raspber
 * **[`status_led.py`](lib/status_led.py)** – PWM řízení stavové RGB LED pro indikaci rychlosti a stavu povolení driveru.
 * **[`buzzer.py`](lib/buzzer.py)** – neblokující generování zvukové signalizace na pasivním bzučáku pomocí PWM.
 
+## Zprovoznění a ovládání
+
+### Instalace a spuštění
+1. **Hardware:** Zapojte obvod podle schématu (logika Pica `3,3 V`), připojte cívky motoru na A4988 (`Vref` ≈ 0,5 V) a externí zdroj **10 V** na `VMOT` se **společnou `GND`** a filtračním kondenzátorem. *(Nikdy neodpojujte motor pod napětím ani jej nenapájejte přímo z Pica.)*
+2. **Firmware a knihovny:** Na Pico W nahrajte **MicroPython `v1.29.0`**. Projekt nevyžaduje žádné externí balíčky – používá jen vestavěné moduly (`machine`, `asyncio`, `framebuf`, `time`, `micropython`) a vlastní ovladače v `lib/`.
+3. **Nahrání kódu:** Otevřete projekt ve VS Code s rozšířením **MicroPico**, nahrajte soubory příkazem **`MicroPico: Upload Project to Board`** a spusťte desku tlačítkem **`Reset`**.
+
+### Ovládání
+Po zapnutí se motor automaticky zkalibruje do nulové polohy na koncový mikrospínač (`KALIBRACE...`).
+
+* **Otáčení enkodéru:** Nastavení cílové polohy v rozsahu `0–760` kroků (`0°–342°`).
+* **Krátký stisk:** Přepnutí rychlosti (`Nízká` → `Střední` → `Vysoká` / LED zelená → žlutá → oranžová).
+* **Dvojklik:** Manuální re-kalibrace (návrat na koncový spínač a vynulování).
+* **Dlouhý stisk (≥ 0,6 s):** Zapnutí / vypnutí driveru motoru (zvukový signál, při vypnutí bliká červená LED).
+
+
 ## Blokový diagram
 
 ![Blokový diagram](./Images/Block%20schematic.drawio_V3.png)
