@@ -1,5 +1,5 @@
 """
-MicroPython ovladač pro I2C OLED displeje s řadičem SH1106 (128x64).
+MicroPython ovladac pro I2C OLED displeje s radicem SH1106 (128x64).
 """
 
 from micropython import const
@@ -25,7 +25,7 @@ HIGH_COL_ADDR = const(0x10)
 
 
 class SSD1306(framebuf.FrameBuffer):
-    """Základní třída pro OLED 128x64 se stránkovým adresováním (SH1106 I2C)."""
+    """Zakladni trida pro OLED 128x64 se strankovym adresovanim (SH1106 I2C)."""
 
     def __init__(self, width, height, col_offset=2):
         self.width = width
@@ -43,7 +43,7 @@ class SSD1306(framebuf.FrameBuffer):
             SET_MUX_RATIO, self.height - 1,
             SET_DISP_OFFSET, 0x00,
             SET_DISP_START_LINE | 0x00,
-            SET_PUMP_CTRL, 0x8B,         # Interní DC-DC měnič ZAP (SH1106)
+            SET_PUMP_CTRL, 0x8B,         # Interni DC-DC menic ZAP (SH1106)
             SET_SEG_REMAP | 0x01,
             SET_COM_OUT_DIR | 0x08,
             SET_COM_PIN_CFG, 0x12,
@@ -56,10 +56,10 @@ class SSD1306(framebuf.FrameBuffer):
             self.write_cmd(cmd)
         self.fill(0)
         self.show()
-        self.write_cmd(SET_DISP | 0x01)  # Displej zapnout až po vymazání
+        self.write_cmd(SET_DISP | 0x01)  # Displej zapnout az po vymazani
 
     def rotate(self, flip: bool):
-        """Otočí obraz o 180° (True = otočeno, False = výchozí)."""
+        """Otoci obraz o 180° (True = otoceno, False = vychozi)."""
         if flip:
             self.write_cmd(SET_SEG_REMAP | 0x00)
             self.write_cmd(SET_COM_OUT_DIR | 0x00)
@@ -81,7 +81,7 @@ class SSD1306(framebuf.FrameBuffer):
         self.write_cmd(SET_NORM_INV | (1 if invert else 0))
 
     def show(self):
-        """Odešle framebuffer po stránkách (8 řádků) – nutné pro SH1106."""
+        """Odesle framebuffer po strankach (8 radku) - nutne pro SH1106."""
         low_col = LOW_COL_ADDR | (self.col_offset & 0x0F)
         high_col = HIGH_COL_ADDR | (self.col_offset >> 4)
         for page in range(self.pages):
@@ -99,7 +99,7 @@ class SSD1306(framebuf.FrameBuffer):
 
 
 class SSD1306_I2C(SSD1306):
-    """I2C rozhraní pro SH1106 (kompatibilní s main.py)."""
+    """I2C rozhrani pro SH1106 (kompatibilni s main.py)."""
 
     def __init__(self, width, height, i2c, addr=0x3C, external_vcc=False, rotate=False):
         self.i2c = i2c
