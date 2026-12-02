@@ -1,4 +1,4 @@
-"""Hlavní aplikační smyčka projektu Stepper Position Indicator."""
+"""Hlavni aplikacni smycka projektu Stepper Position Indicator."""
 
 try:
     import uasyncio as asyncio
@@ -15,18 +15,18 @@ from ssd1306 import SSD1306_I2C
 
 
 def init_display():
-    """Inicializuje OLED displej přes I2C; při chybě vypíše varování."""
+    """Inicializuje OLED displej pres I2C; pri chybe vypise varovani."""
     try:
         i2c = I2C(
             config.OLED_I2C_ID,
             sda=Pin(config.OLED_I2C_SDA),
             scl=Pin(config.OLED_I2C_SCL),
-            freq=100_000,  # Sníženo z 400 kHz kvůli odolnosti proti rušení od motoru
+            freq=100_000,  # Snizeno z 400 kHz kvuli odolnosti proti ruseni od motoru
         )
         return SSD1306_I2C(
             128, 64, i2c,
             addr=config.OLED_I2C_ADDR,
-            rotate=False,  # Pokud bude obraz v 3D držáku vzhůru nohama, změň na True
+            rotate=False,  # Pokud bude obraz v 3D drzaku vzhuru nohama, zmen na True
         )
     except Exception as e:
         print("CHYBA: OLED displej nebyl nalezen:", e)
@@ -51,16 +51,16 @@ endstop = Pin(config.PIN_ENDSTOP, Pin.IN, Pin.PULL_UP)
 
 speed_idx = 0
 
-# Automatická kalibrace (homing) při startu
+# Automaticka kalibrace (homing) pri startu
 if endstop.value() == 0:
     motor.finish_homing()
 else:
     motor.start_homing()
 
 
-# --- Asynchronní úlohy ---
+# --- Asynchronni ulohy ---
 async def task_motor():
-    """Řízení kroků motoru a předávání změn z enkodéru (125–1000 Hz)."""
+    """Rizeni kroku motoru a predavani zmen z enkoderu (125-1000 Hz)."""
     while True:
         delta = encoder.get_delta()
         if delta != 0:
@@ -70,7 +70,7 @@ async def task_motor():
 
 
 async def task_buttons():
-    """Kontrola tlačítka enkodéru a koncového spínače (100 Hz / 10 ms)."""
+    """Kontrola tlacitka enkoderu a koncoveho spinace (100 Hz / 10 ms)."""
     global speed_idx
     endstop_last = endstop.value()
 
@@ -95,7 +95,7 @@ async def task_buttons():
 
 
 async def task_oled():
-    """Překreslení OLED displeje každých 150 ms (~6,7 Hz), jen při změně."""
+    """Prekresleni OLED displeje kazdych 150 ms (~6,7 Hz), jen pri zmene."""
     last_state = None
 
     while True:
@@ -117,27 +117,27 @@ async def task_oled():
                     oled.show()
                     last_state = state
                 except OSError:
-                    # Rušení na I2C — program nespadne, překreslení se zkusí znovu za 150 ms
+                    # Ruseni na I2C - program nespadne, prekresleni se zkusi znovu za 150 ms
                     pass
         await asyncio.sleep_ms(150)
 
 
 async def task_led():
-    """Aktualizace stavové RGB LED každých 100 ms (10 Hz)."""
+    """Aktualizace stavove RGB LED kazdych 100 ms (10 Hz)."""
     while True:
         led.update(motor.enabled, speed_idx)
         await asyncio.sleep_ms(100)
 
 
 async def task_buzzer():
-    """Aktualizace neblokujícího bzučáku každých 20 ms (50 Hz)."""
+    """Aktualizace neblokujiciho bzucaku kazdych 20 ms (50 Hz)."""
     while True:
         buzzer.update()
         await asyncio.sleep_ms(20)
 
 
 async def main():
-    """Spustí všechny souběžné úlohy systému."""
+    """Spusti vsechny soubezne ulohy systemu."""
     await asyncio.gather(
         task_motor(),
         task_buttons(),
