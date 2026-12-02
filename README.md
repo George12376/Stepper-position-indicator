@@ -18,7 +18,7 @@ Tento projekt řeší přesné vizuální zobrazování polohy pomocí krokovéh
 * **Změna rychlosti:** Krátkým stiskem tlačítka na enkodéru se změní rychlost pohybu motoru.
 * **Řízení motoru:** Krokový motor automaticky otáčí fyzický ukazatel na nově nastavenou polohu.
 * **Zobrazení dat na displeji:** Na displeji se v reálném čase zobrazuje aktuální a cílová poloha včetně stavových informací.
-* **Nulování referenční polohy:** Stiskem mikrospínače se kalibruje nulová pozice pro přesné odměřování.
+* **Nulování referenční polohy:** Stiskem mikrospínače se kalibruje nulová pozice pro přesné odměřování. Dvojitým kliknutím encoderu se zapne kalibrace.
 * **Stavová indikace:** RGB LED dioda vizuálně signalizuje provozní stavy systému (pohyb motoru, dosažení cíle, nulování).
   * Červená bliká -> Ovladač motoru vypnutý
   * Zelená -> Nejnižší rychlost
@@ -34,7 +34,7 @@ Tento projekt řeší přesné vizuální zobrazování polohy pomocí krokovéh
 | 1x | Nema&nbsp;17 | Krokový motor – automaticky otáčí fyzický ukazatel na nově nastavenou polohu. |
 | 1x | A4988 | Motor driver – obvod sloužící k řízení krokového motoru. |
 | 1x | 1.30"IIC Ver. 3.0 | Displej – v reálném čase zobrazuje aktuální a cílovou polohu včetně stavových informací. |
-| 1x | ky-040 | Rotační enkodér – jeho otáčením uživatel nastavuje požadovanou cílovou pozici. |
+| 1x | ky-040 | Rotační enkodér – jeho otáčením uživatel nastavuje požadovanou cílovou pozici. Dvojitým kliknutím se zapne kalibrace. |
 | 1x | Mikrospínač | Nastavení počátku (re-zero) – stiskem se kalibruje nulová pozice pro přesné odměřování. |
 | 1x | RGB&nbsp;Led | Stavová indikace – vizuálně signalizuje provozní stavy systému (pohyb motoru, dosažení cíle, nulování). |
 | 1x | Bzučák HW-508 | Zvuková indikace – zaznění tónu při změně stavu motoru|
