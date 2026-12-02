@@ -4,7 +4,7 @@
 
 ## Schéma zapojení
 
-![Schéma zapojení](./Images/Schema_V4.png)
+![Schéma zapojení](./Images/Schema_V5.png)
 
 
 ## 3D Model 
