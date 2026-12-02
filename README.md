@@ -4,10 +4,10 @@
 ![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%20Pico-red)
 
 ## Členové týmu
-* Jiří Vocilka -
-* Ondřej Chmela -
-* Martin Kovář -
-* Matěj Nachtnebel -
+* Jiří Vocilka - Source code
+* Ondřej Chmela - Testing, Poster
+* Martin Kovář - Testing, Poster
+* Matěj Nachtnebel - Design
 
 ## Popis problému a shrnutí řešení
 
