@@ -1,7 +1,7 @@
 import os
 import sys
 
-# Přidání kořene projektu a složky lib/ do cesty pro Sphinx autodoc
+# Pridani korene projektu a slozky lib/ do cesty pro Sphinx autodoc
 sys.path.insert(0, os.path.abspath(".."))
 sys.path.insert(0, os.path.abspath("../lib"))
 
@@ -15,7 +15,7 @@ extensions = [
     "sphinx.ext.viewcode",
 ]
 
-# Ignorování MicroPython modulů při generování dokumentace na PC
+# Ignorovani MicroPython modulu pri generovani dokumentace na PC
 autodoc_mock_imports = [
     "machine",
     "micropython",
