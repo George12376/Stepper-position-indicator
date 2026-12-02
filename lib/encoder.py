@@ -1,9 +1,9 @@
-"""Ovladač rotačního enkodéru KY-040 se softwarovým debouncem (Grayův kód + filtr tlačítka)."""
+"""Ovladac rotacniho enkoderu KY-040 se softwarovym debouncem (Grayuv kod + filtr tlacitka)."""
 
 from machine import Pin, disable_irq, enable_irq
 
-# Kvadraturní přechodová tabulka: index = (stary_stav << 2) | novy_stav
-# Zákmity kontaktu přičtou +1 a okamžitě -1, takže se samy vyruší.
+# Kvadraturni prechodova tabulka: index = (stary_stav << 2) | novy_stav
+# Zakmity kontaktu prictou +1 a okamzite -1, takze se samy vyrusi.
 _TRANSITIONS = (
     0,  1, -1,  0,
    -1,  0,  0,  1,
@@ -13,7 +13,7 @@ _TRANSITIONS = (
 
 
 class RotaryEncoder:
-    """Čtení KY-040 přes kvadraturní stavový automat (CLK/DT) a debouncované tlačítko (SW)."""
+    """Cteni KY-040 pres kvadraturni stavovy automat (CLK/DT) a debouncovane tlacitko (SW)."""
 
     def __init__(
         self,
@@ -32,12 +32,12 @@ class RotaryEncoder:
         self._steps_per_click = steps_per_click
         self._tpc = transitions_per_click
 
-        # Stav otáčení
+        # Stav otaceni
         self._state = (self._clk.value() << 1) | self._dt.value()
         self._sub_steps = 0
         self._delta = 0
 
-        # Stav tlačítka a 30ms debounce
+        # Stav tlacitka a 30ms debounce
         self._debounce_ms = debounce_ms
         self._long_press_ms = long_press_ms
         self._btn_stable = False
@@ -66,7 +66,7 @@ class RotaryEncoder:
                 self._sub_steps += self._tpc
 
     def get_delta(self) -> int:
-        """Bezpečně přečte nasbíranou změnu kroků od posledního volání a vynuluje ji."""
+        """Bezpecne precte nasbiranou zmenu kroku od posledniho volani a vynuluje ji."""
         irq_state = disable_irq()
         delta = self._delta
         self._delta = 0
@@ -74,7 +74,7 @@ class RotaryEncoder:
         return delta
 
     def poll_button(self, poll_ms: int = 10):
-        """Neblokující čtení tlačítka SW s debouncem. Vrací 'short', 'long' nebo None."""
+        """Neblokujici cteni tlacitka SW s debouncem. Vraci 'short', 'long' nebo None."""
         raw_pressed = self._sw.value() == 0
 
         if raw_pressed != self._btn_last_raw:
