@@ -73,7 +73,7 @@ Projekt je naprogramován v jazyce **MicroPython** pro mikrokontrolér **Raspber
 
 ## Schéma zapojení
 
-![Schéma zapojení](./Images/Schema_V3.png)
+![Schéma zapojení](./Images/Schema_V4.png)
 
 ## Testování a ověření
 
