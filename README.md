@@ -89,7 +89,7 @@ Po zapnutí se motor automaticky zkalibruje do nulové polohy na koncový mikros
 
 ## Schéma zapojení
 
-![Schéma zapojení](./Images/Schema_V4.png)
+![Schéma zapojení](./Images/Schema_V5.png)
 
 ## Testování a ověření
 
