@@ -30,7 +30,7 @@ class OLED_I2C(framebuf.FrameBuffer):
     def show(self):
         for page in range(self.height // 8):
             self.write_cmd(0xB0 + page)
-            self.write_cmd(0x00)  # Pokud bude na pravém okraji 1.3" displeje šum, změň 0x00 na 0x02
+            self.write_cmd(0x00)  # Pokud bude na pravem okraji 1.3" displeje sum, zmen 0x00 na 0x02
             self.write_cmd(0x10)
             start = page * self.width
             self.i2c.writeto(self.addr, b'\x40' + self.buffer[start:start + self.width])
@@ -69,12 +69,12 @@ def test_oled_stavy():
 
     try:
         while True:
-            # 1. Nulování referenční polohy
+            # 1. Nulovani referencni polohy
             print("Stav: Nulování referenční polohy")
             zobraz_nulovani()
             time.sleep(2)
 
-            # 2. Simulace pohybu motoru k cílové poloze
+            # 2. Simulace pohybu motoru k cilove poloze
             print("Stav: Pohyb motoru k cílové poloze")
             for poloha in range(0, 121, 30):
                 aktualizuj_displej(
@@ -85,7 +85,7 @@ def test_oled_stavy():
                 )
                 time.sleep(0.8)
 
-            # 3. Ovladač motoru vypnutý
+            # 3. Ovladac motoru vypnuty
             print("Stav: Ovladač motoru vypnutý")
             aktualizuj_displej(
                 aktualni_poloha=120,
