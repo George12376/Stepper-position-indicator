@@ -82,6 +82,17 @@ Po zapnutí se motor automaticky zkalibruje do nulové polohy na koncový mikros
 * **Dvojklik:** Manuální re-kalibrace (návrat na koncový spínač a vynulování).
 * **Dlouhý stisk (≥ 0,6 s):** Zapnutí / vypnutí driveru motoru (zvukový signál, při vypnutí bliká červená LED).
 
+## Lokální sestavení dokumentace Sphinx
+
+Dokumentace Sphinx se nachází ve složce [`docs/`](./docs/).
+
+```bash
+pip install -r [tvoje cesta]\docs\requirements.txt
+# Příklad: pip install -r C:\Users\Uzivatel\Stepper-position-indicator\docs\requirements.txt
+
+[tvoje cesta]\docs\make.bat html      # Windows (nebo make html na Linux / macOS)
+# Příklad: C:\Users\Uzivatel\Stepper-position-indicator\docs\make.bat html
+```
 
 ## Blokový diagram
 
