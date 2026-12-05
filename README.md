@@ -112,7 +112,10 @@ Před finálním sestavením byly jednotlivé moduly otestovány samostatně pom
 * **Řídicí logika a režim driveru:** Ověřena správná inicializace driveru A4988 přes GPIO piny – povolení výkonových výstupů (`ENA = 0`), probuzení a uvolnění resetu (`SLP = 1`, `RST = 1`), pevný směr otáčení (`DIR = 1`) a nastavení celokrokového režimu (`MS1`–`MS3 = 0`) při nastaveném proudovém omezení (`Vref` ≈ 0,5 V).
 * **Pomalý test krokování (`STEP`):** Otestováno generování 40 pulzů na pinu `STEP` (`GPIO17`) s periodou 1 s (500 ms `HIGH` / 500 ms `LOW`), což umožnilo vizuálně ověřit pravidelné krokování hřídele, správné zapojení cívek motoru i přímé proměření logických úrovní multimetrem.
 
+## Prezentace (Plakát a video)
 
+* **Projektový plakát (A3):** [Poster.pdf](./Poster.pdf)
+* **Ukázkové video prototypu:** [Odkaz na video](https://youtu.be/EXr8TF-7yYQ)
 
 
 
