@@ -50,6 +50,16 @@ Tento projekt řeší přesné vizuální zobrazování polohy pomocí krokovéh
 | **RGB LED dioda** | Opakovaná kontrola | 10 Hz (každých 100 ms) | Svítí podle zvolené rychlosti, nebo bliká červeně (500 ms), když je motor vypnutý. |
 | **Bzučák** | Opakovaná kontrola | 50 Hz (každých 20 ms) | Pípne při zapnutí nebo vypnutí motoru. |
 
+## Omezení, předpoklady a ošetření chyb
+
+* **Pracovní rozsah a otevřená smyčka:** Pohyb ukazatele je omezen mechanickým dorazem na `0–760` kroků (`0°–342°`). Systém nemá enkodér na hřídeli motoru; při případné ztrátě kroků slouží k srovnání manuální re-kalibrace dvojklikem.
+* **Koncový mikrospínač bez vlastní třídy:** Mikrospínač představuje jediný digitální vstup čtený přímo přes `machine.Pin` s 30ms softwarovým debouncem v úloze `task_buttons()`, proto pro něj není nutná samostatná třída.
+* **Odolnost proti chybám a rušení:**
+  * Pokud OLED displej při startu neodpovídá, program vypíše chybu do konzole a motor dál funguje bez omezení.
+  * Výpadky komunikace (`OSError`) na sběrnici `SoftI2C` (100 kHz) způsobené rušením od motoru jsou zachyceny bez pádu hlavní smyčky a překreslení se zopakuje v dalším cyklu.
+  * Během samotného dojezdu motoru se nepřekresluje průběžná poloha `Akt:`, aby přenos po I2C (~100 ms) neblokoval generování kroků.
+  * Zákmitům a rušení na koncovém spínači brání 30ms softwarový debounce.
+
 ## Softwarové prostředí a verze knihoven
 
 Projekt je naprogramován v jazyce **MicroPython** pro mikrokontrolér **Raspberry Pi Pico W (RP2040)** ve vývojovém prostředí **VS Code** s rozšířením **MicroPico**. Nepoužívá žádné externí balíčky třetích stran instalované přes `mip`/`pip` – veškerá aplikační logika staví na standardních modulech firmwaru a vlastních ovladačích ve složce [`lib`](lib).
