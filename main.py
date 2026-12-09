@@ -11,7 +11,7 @@ from stepper import StepperMotor
 from encoder import RotaryEncoder
 from buzzer import Buzzer
 from status_led import StatusLED
-from ssd1306 import SSD1306_I2C
+from SH1106 import SSD1306_I2C
 
 
 def init_display():
