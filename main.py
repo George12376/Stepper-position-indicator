@@ -5,7 +5,7 @@ try:
 except ImportError:
     import asyncio
 
-from machine import Pin, I2C
+from machine import Pin, SoftI2C
 import config
 from stepper import StepperMotor
 from encoder import RotaryEncoder
@@ -17,11 +17,11 @@ from SH1106 import SSD1306_I2C
 def init_display():
     """Inicializuje OLED displej pres I2C; pri chybe vypise varovani."""
     try:
-        i2c = I2C(
-            config.OLED_I2C_ID,
+        # SoftI2C na 100 kHz se samo zotavi po pripadnem ruseni od motoru
+        i2c = SoftI2C(
             sda=Pin(config.OLED_I2C_SDA),
             scl=Pin(config.OLED_I2C_SCL),
-            freq=100_000,  # Snizeno z 400 kHz kvuli odolnosti proti ruseni od motoru
+            freq=100_000,
         )
         return SSD1306_I2C(
             128, 64, i2c,
@@ -64,44 +64,80 @@ async def task_motor():
     while True:
         delta = encoder.get_delta()
         if delta != 0:
-            motor.add_target(delta)
+            motor.add_target(-delta)
         delay_ms = motor.step_towards_target(config.SPEEDS[speed_idx][1])
         await asyncio.sleep_ms(delay_ms)
 
 
 async def task_buttons():
-    """Kontrola tlacitka enkoderu a koncoveho spinace (100 Hz / 10 ms)."""
+    """Kontrola tlacitka enkoderu (kratky, dvojklik, dlouhy) a koncoveho spinace."""
     global speed_idx
-    endstop_last = endstop.value()
+    endstop_hits = 0
+    endstop_active = endstop.value() == 0
+    double_click_ms = 0
 
     while True:
         event = encoder.poll_button(poll_ms=10)
+
         if event == "long":
+            double_click_ms = 0
             enabled = motor.toggle_enabled()
             buzzer.beep(freq=2200 if enabled else 1200, ticks=8)
-        elif event == "short":
-            speed_idx = (speed_idx + 1) % len(config.SPEEDS)
 
-        endstop_now = endstop.value()
-        if endstop_now == 0 and endstop_last == 1:
-            if motor.homing:
-                motor.finish_homing()
-                buzzer.beep(freq=2000, ticks=6)
+        elif event == "short":
+            if double_click_ms > 0:
+                # Dvojklik -> manualni reset (kalibrace do nuly na koncovy spinac)
+                double_click_ms = 0
+                if not motor.enabled:
+                    motor.toggle_enabled()
+                if endstop.value() == 0:
+                    motor.finish_homing()
+                else:
+                    motor.start_homing()
+                buzzer.beep(freq=1500, ticks=6)
             else:
-                motor.finish_homing()
-        endstop_last = endstop_now
+                # Prvni klik -> pocka 450 ms, jestli neprijde druhy
+                double_click_ms = 450
+
+        elif double_click_ms > 0:
+            double_click_ms -= 10
+            if double_click_ms <= 0:
+                # Druhy klik neprisel -> normalni prepnuti rychlosti
+                speed_idx = (speed_idx + 1) % len(config.SPEEDS)
+
+        # Debounce koncoveho spinace (musi drzet 0 nepretrzite 30 ms)
+        if endstop.value() == 0:
+            if endstop_hits < 3:
+                endstop_hits += 1
+            if endstop_hits == 3 and not endstop_active:
+                endstop_active = True
+                if motor.homing:
+                    motor.finish_homing()
+                    buzzer.beep(freq=2000, ticks=6)
+                else:
+                    motor.finish_homing()
+        else:
+            endstop_hits = 0
+            endstop_active = False
 
         await asyncio.sleep_ms(10)
 
 
 async def task_oled():
-    """Prekresleni OLED displeje kazdych 150 ms (~6,7 Hz), jen pri zmene."""
+    """Prekresleni OLED displeje; behem dojezdu motoru neblokuje krokovani."""
     last_state = None
+    last_control = None
 
     while True:
         if oled is not None:
-            state = (motor.current_pos, motor.target_pos, motor.enabled, motor.homing, speed_idx)
-            if state != last_state:
+            moving = motor.enabled and (motor.homing or motor.current_pos != motor.target_pos)
+            control = (motor.target_pos, motor.enabled, motor.homing, speed_idx)
+            state = (motor.current_pos,) + control
+
+            # Za jizdy prekresli jen pri zmene cile/stavu/rychlosti; po dojezdu zobrazi finalni Akt
+            should_draw = (control != last_control) if moving else (state != last_state)
+
+            if should_draw:
                 oled.fill(0)
                 if motor.homing:
                     oled.text("KALIBRACE...", 0, 20)
@@ -116,6 +152,7 @@ async def task_oled():
                 try:
                     oled.show()
                     last_state = state
+                    last_control = control
                 except OSError:
                     # Ruseni na I2C - program nespadne, prekresleni se zkusi znovu za 150 ms
                     pass
