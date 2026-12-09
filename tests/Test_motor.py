@@ -3,9 +3,9 @@ from machine import Pin
 
 print("Pomaly test STEP...")
 Pin(18, Pin.OUT).value(0)  # ENA
-Pin(19, Pin.OUT).value(1)  # SLP
-Pin(20, Pin.OUT).value(1)  # RST
-Pin(26, Pin.OUT).value(0)  # MS1
+Pin(26, Pin.OUT).value(1)  # SLP
+Pin(28, Pin.OUT).value(1)  # RST
+Pin(20, Pin.OUT).value(0)  # MS1
 Pin(21, Pin.OUT).value(0)  # MS2
 Pin(22, Pin.OUT).value(0)  # MS3
 Pin(16, Pin.OUT).value(1)  # DIR
