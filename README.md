@@ -94,15 +94,14 @@ Po zapnutí se motor automaticky zkalibruje do nulové polohy na koncový mikros
 
 ## Lokální sestavení dokumentace Sphinx
 
-Dokumentace Sphinx se nachází ve složce [`docs/`](./docs/).
+Dokumentace Sphinx se nachází ve složce [`docs/`](./docs/). Pro její vygenerování spusťte z kořenové složky projektu:
 
 ```bash
-pip install -r [tvoje cesta]\docs\requirements.txt
-# Příklad: pip install -r C:\Users\Uzivatel\Stepper-position-indicator\docs\requirements.txt
-
-[tvoje cesta]\docs\make.bat html      # Windows (nebo make html na Linux / macOS)
-# Příklad: C:\Users\Uzivatel\Stepper-position-indicator\docs\make.bat html
+pip install -r docs/requirements.txt
+sphinx-build -b html docs docs/_build/html
 ```
+
+Vygenerovanou dokumentaci pak otevřete v prohlížeči přes `docs/_build/html/index.html`.
 
 ## Blokový diagram
 
