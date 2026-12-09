@@ -23,11 +23,11 @@ PIN_ENDSTOP = 15    # GPIO15 (fyzicky pin 20)
 PIN_STEPPER_DIR = 16    # GPIO16 (fyzicky pin 21)
 PIN_STEPPER_STEP = 17   # GPIO17 (fyzicky pin 22)
 PIN_STEPPER_EN = 18     # GPIO18 (fyzicky pin 24)
-PIN_STEPPER_SLEEP = 26  # GPIO19 (fyzicky pin 31)
+PIN_STEPPER_SLEEP = 26  # GPIO26 (fyzicky pin 31)
 PIN_STEPPER_RESET = 28  # GPIO28 (fyzicky pin 34)
 PIN_STEPPER_MS2 = 21    # GPIO21 (fyzicky pin 27)
 PIN_STEPPER_MS3 = 22    # GPIO22 (fyzicky pin 29)
-PIN_STEPPER_MS1 = 20    # GPIO26 (fyzicky pin 26)
+PIN_STEPPER_MS1 = 20    # GPIO20 (fyzicky pin 26)
 
 # --- Parametry pohybu ---
 STEPS_PER_REV = 800   # 1/4 mikrokrokovani = 800 kroku na 360°
