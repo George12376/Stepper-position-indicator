@@ -71,7 +71,7 @@ Projekt je naprogramován v jazyce **MicroPython** pro mikrokontrolér **Raspber
 * **`time`**, **`micropython`** (`const`) – mikrosekundové/milisekundové časování krokování a paměťová optimalizace konstant.
 
 ### Vlastní a upravené knihovny projektu (`lib/`)
-* **[`ssd1306.py`](lib/ssd1306.py)** – vlastní implementace ovladače se stránkovým adresováním pro 1,3" I2C OLED displej 128×64 s řadičem **SH1106** (zachovává kompatibilní rozhraní `SSD1306_I2C`).
+* **[`SH1106.py`](lib/SH1106.py)** – vlastní implementace ovladače se stránkovým adresováním pro 1,3" I2C OLED displej 128×64 s řadičem **SH1106** (zachovává kompatibilní rozhraní `SH1106_I2C`).
 * **[`stepper.py`](lib/stepper.py)** – ovládání driveru A4988, nastavení mikrokrokování, automatická kalibrace polohy (*homing*) a softwarové limity pohybu (`0–760` kroků).
 * **[`encoder.py`](lib/encoder.py)** – obsluha rotačního enkodéru KY-040 pomocí kvadraturního stavového automatu (Grayův kód) se softwarovým ošetřením zákmitů tlačítka (*debounce*).
 * **[`status_led.py`](lib/status_led.py)** – PWM řízení stavové RGB LED pro indikaci rychlosti a stavu povolení driveru.
