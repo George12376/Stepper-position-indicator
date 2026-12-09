@@ -23,7 +23,7 @@ def init_display():
             scl=Pin(config.OLED_I2C_SCL),
             freq=100_000,
         )
-        return SSD1306_I2C(
+        return SH1106_I2C(
             128, 64, i2c,
             addr=config.OLED_I2C_ADDR,
             rotate=False,  # Pokud bude obraz v 3D drzaku vzhuru nohama, zmen na True
