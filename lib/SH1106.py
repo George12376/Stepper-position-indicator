@@ -24,7 +24,7 @@ LOW_COL_ADDR = const(0x00)
 HIGH_COL_ADDR = const(0x10)
 
 
-class SSD1306(framebuf.FrameBuffer):
+class SH1106(framebuf.FrameBuffer):
     """Zakladni trida pro OLED 128x64 se strankovym adresovanim (SH1106 I2C)."""
 
     def __init__(self, width, height, col_offset=2):
@@ -98,7 +98,7 @@ class SSD1306(framebuf.FrameBuffer):
         raise NotImplementedError
 
 
-class SSD1306_I2C(SSD1306):
+class SH1106_I2C(SH1106):
     """I2C rozhrani pro SH1106 (kompatibilni s main.py)."""
 
     def __init__(self, width, height, i2c, addr=0x3C, external_vcc=False, rotate=False):
